@@ -1,0 +1,43 @@
+========================================
+中英翻译器（本地离线，0.1B 自训练模型）
+========================================
+
+【如何使用】
+1. 双击 translator 文件夹里的 translator.exe
+2. 默认进入交互模式，直接输入英文句子，回车即翻译
+3. 输入 quit 退出
+
+【命令行模式】
+  translator.exe --mode stdin              # 从标准输入逐行翻译
+  translator.exe --mode interactive        # 交互模式（默认）
+  translator.exe --mode file --input in.txt --output out.txt   # 批量翻译文件
+  translator.exe --threads 4               # 指定 CPU 线程数
+  translator.exe --direction en2zh         # 强制英译中
+
+【重要注意事项】
+* 完整路径必须全为英文/ASCII，任何一级目录都不能含中文！
+  当前正确位置：C:\Users\Administered\Desktop\TranslatorApp\translator\
+  原因：sentencepiece 分词器读取模型文件时不兼容中文路径，会报
+  "Illegal byte sequence" / "NOT_FOUND" 错误（上层目录含中文也会失败）。
+* 如需移动，请移动整个 translator 文件夹，且目标路径不要有中文。
+  不要拆分内部文件。
+* 也可解压 translator.zip 得到完整文件夹（同样需放在英文路径下）。
+
+【模型信息】
+- 架构：MarianMT 编码器-解码器（Transformer）
+- 参数量：103,133,696（约 0.103B）
+- 基座：Helsinki-NLP/opus-mt-en-zh，FFN 扩容 2048→4096
+- 训练：opus-100 高质量平行语料 81 万条 + int8 量化
+- 速度：int8 量化约 33 句/秒（CPU），无需联网
+
+【翻译示例】
+  Knowledge is power, and education changes destiny.
+  → 知识就是力量,教育改变命运。
+
+  Artificial intelligence is transforming the way people work.
+  → 人造智慧正在改变人们的工作方式
+
+【文件说明】
+- translator\translator.exe   主程序（双击运行）
+- translator\_internal\model\  模型文件（含量化权重 quant_model.pt）
+- translator.zip              完整打包（603MB，方便拷贝/备份）
